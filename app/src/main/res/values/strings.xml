@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">StickSprint</string>
+    <string name="tagline">2D Parkour Stickman Multiplayer</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_in_subtitle">Race real players across devices, climb the global leaderboard, and set track records.</string>
+    <string name="tab_race">Race</string>
+    <string name="tab_leaderboard">Standings</string>
+    <string name="tab_garage">Runner</string>
+    <string name="create_room">Create Room</string>
+    <string name="join_by_code">Join by Code</string>
+    <string name="solo_practice">Solo Time Trial</string>
+    <string name="open_lobbies">Live Open Lobbies</string>
+    <string name="no_open_lobbies">No open lobbies right now. Create a room or invite friends with a code!</string>
+    <string name="room_code_hint">Enter 6-char room code</string>
+    <string name="join_button">Join</string>
+    <string name="ready_button">Ready Up</string>
+    <string name="unready_button">Cancel Ready</string>
+    <string name="start_race_button">Start Race</string>
+    <string name="leave_room_button">Leave Room</string>
+    <string name="jump_control">JUMP</string>
+    <string name="slide_control">SLIDE</string>
+    <string name="sign_out_button">Sign Out</string>
+    <string name="save_profile_button">Save Runner</string>
+</resources>

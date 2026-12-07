@@ -1,0 +1,6 @@
+{
+  "name": "StickSprint",
+  "description": "A fast-paced 2D stickman parkour racing game with real-time cross-device multiplayer lobbies, obstacle tracks, and global leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

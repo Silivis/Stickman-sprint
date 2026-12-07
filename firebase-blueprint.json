@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private racer account and career stats owned by the authenticated player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "displayName": { "type": "string", "description": "Racer display name shown in lobbies and races." },
+        "runnerColor": { "type": "string", "enum": ["LIME", "CYAN", "CORAL", "VIOLET", "GOLD"], "description": "Selected stickman neon color." },
+        "racesPlayed": { "type": "integer", "description": "Total completed multiplayer races." },
+        "wins": { "type": "integer", "description": "Total first-place multiplayer finishes." },
+        "bestTimeMs": { "type": "integer", "description": "Fastest finish time in milliseconds (0 if none)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "runnerColor", "racesPlayed", "wins", "bestTimeMs", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII racer ranking summary for global multiplayer leaderboards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the ranked player." },
+        "displayName": { "type": "string", "description": "Public racer name." },
+        "runnerColor": { "type": "string", "enum": ["LIME", "CYAN", "CORAL", "VIOLET", "GOLD"] },
+        "wins": { "type": "integer", "description": "Total multiplayer wins." },
+        "racesPlayed": { "type": "integer", "description": "Total multiplayer races completed." },
+        "bestTimeMs": { "type": "integer", "description": "Fastest finish time in milliseconds." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "runnerColor", "wins", "racesPlayed", "bestTimeMs", "updatedAt"]
+    },
+    "RaceRoom": {
+      "title": "RaceRoom",
+      "description": "Multiplayer stickman race room synchronized across devices.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "Unique 6-character room code matching document ID." },
+        "hostId": { "type": "string", "description": "UID of the room host." },
+        "hostName": { "type": "string", "description": "Display name of the room host." },
+        "trackId": { "type": "string", "enum": ["stadium", "rooftop", "gauntlet"], "description": "Selected parkour track." },
+        "trackSeed": { "type": "integer", "description": "Deterministic obstacle seed shared by all devices." },
+        "visibility": { "type": "string", "enum": ["public", "code"], "description": "Publicly listed room or invite-by-code room." },
+        "status": { "type": "string", "enum": ["waiting", "countdown", "racing", "finished"], "description": "Lifecycle phase of the multiplayer race." },
+        "maxPlayers": { "type": "integer", "description": "Maximum racer capacity (2 to 4)." },
+        "memberUids": { "type": "array", "description": "Bounded list (max 4) of joined player UIDs." },
+        "winnerId": { "type": "string", "description": "Optional UID of first finisher." },
+        "winnerName": { "type": "string", "description": "Optional display name of first finisher." },
+        "countdownStartedAt": { "type": "string", "format": "date-time", "description": "Optional server timestamp when 3-2-1 countdown began." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["roomCode", "hostId", "hostName", "trackId", "trackSeed", "visibility", "status", "maxPlayers", "memberUids", "createdAt", "updatedAt"]
+    },
+    "RacerState": {
+      "title": "RacerState",
+      "description": "Real-time position, pose, and finish telemetry for a single participant inside a race.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the participant matching racer document ID." },
+        "raceId": { "type": "string", "description": "Parent race room code." },
+        "displayName": { "type": "string", "description": "Racer display name." },
+        "runnerColor": { "type": "string", "enum": ["LIME", "CYAN", "CORAL", "VIOLET", "GOLD"] },
+        "ready": { "type": "boolean", "description": "Whether racer is ready in the waiting lobby." },
+        "progress": { "type": "number", "description": "Normalized track progress from 0.0 to 1.0." },
+        "posX": { "type": "number", "description": "Horizontal world coordinate in track units." },
+        "posY": { "type": "number", "description": "Vertical world coordinate above ground." },
+        "velX": { "type": "number", "description": "Current horizontal velocity." },
+        "pose": { "type": "string", "enum": ["IDLE", "RUN", "JUMP", "DOUBLE_JUMP", "SLIDE", "STUMBLE", "FINISH"] },
+        "finished": { "type": "boolean", "description": "Whether this racer crossed the finish line." },
+        "finishTimeMs": { "type": "integer", "description": "Elapsed race time in milliseconds upon finishing." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "raceId", "displayName", "runnerColor", "ready", "progress", "posX", "posY", "velX", "pose", "finished", "finishTimeMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and career race statistics."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII global multiplayer standings."
+    },
+    "/races/{raceId}": {
+      "schema": { "$ref": "#/entities/RaceRoom" },
+      "description": "Live multiplayer race rooms keyed by 6-character room code."
+    },
+    "/races/{raceId}/racers/{racerId}": {
+      "schema": { "$ref": "#/entities/RacerState" },
+      "description": "Per-player live race telemetry subcollection scoped to race participants."
+    }
+  }
+}
